@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZBLL Master — Learn ZBLL &amp; ZBLS Algorithms</title>
+  <meta name="description" content="Master ZBLL and ZBLS Rubik's cube algorithms with interactive 3D diagrams, practice mode, and progress tracking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════ TOAST CONTAINER ═══════════════════ -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════ NAVIGATION BAR ═══════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo" aria-label="ZBLL Master Home">
+        <span class="logo-cube" aria-hidden="true">🧊</span>
+        <span class="logo-text">ZBLL <span class="logo-highlight">Master</span></span>
+      </a>
+
+      <div class="navbar-tabs" role="tablist" aria-label="Main sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="zbll-section" data-tab="zbll">
+          <span class="tab-icon">⬡</span> ZBLL
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="zbls-section" data-tab="zbls">
+          <span class="tab-icon">⬢</span> ZBLS
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="practice-section" data-tab="practice">
+          <span class="tab-icon">⏱</span> ZB Trainer
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="arena-section" data-tab="arena">
+          <span class="tab-icon">⚔️</span> 20 AI Debate
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="stats-section" data-tab="stats">
+          <span class="tab-icon">📊</span> Stats
+        </button>
+      </div>
+
+      <div class="navbar-search">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Search algorithms…" aria-label="Search algorithms">
+        </div>
+      </div>
+
+      <button class="navbar-mobile-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+  <main class="main-content">
+
+    <!-- ─────────── ZBLL SECTION ─────────── -->
+    <section class="tab-content active" id="zbll-section" role="tabpanel" aria-labelledby="zbll-tab">
+
+      <!-- Subset filter bar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">Subset</span>
+          <div class="pill-group" id="zbll-subset-filters" role="group" aria-label="ZBLL subset filter">
+            <button class="pill-btn active" data-subset="all">All</button>
+            <button class="pill-btn" data-subset="T">T</button>
+            <button class="pill-btn" data-subset="U">U</button>
+            <button class="pill-btn" data-subset="L">L</button>
+            <button class="pill-btn" data-subset="H">H</button>
+            <button class="pill-btn" data-subset="Pi">Pi</button>
+            <button class="pill-btn" data-subset="S">S</button>
+            <button class="pill-btn" data-subset="AS">AS</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Difficulty</span>
+          <div class="star-filter" id="zbll-difficulty-filter" role="group" aria-label="Difficulty filter">
+            <button class="star-btn" data-stars="0" title="All difficulties">All</button>
+            <button class="star-btn" data-stars="1" title="1 star">★</button>
+            <button class="star-btn" data-stars="2" title="2 stars">★★</button>
+            <button class="star-btn" data-stars="3" title="3 stars">★★★</button>
+            <button class="star-btn" data-stars="4" title="4 stars">★★★★</button>
+            <button class="star-btn" data-stars="5" title="5 stars">★★★★★</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cases count -->
+      <div class="cases-count" id="zbll-cases-count">
+        <span class="count-number">0</span> cases
+      </div>
+
+      <!-- Card grid -->
+      <div class="card-grid" id="zbll-card-grid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ─────────── ZBLS SECTION ─────────── -->
+    <section class="tab-content" id="zbls-section" role="tabpanel" aria-labelledby="zbls-tab">
+
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label">F2L Pair</span>
+          <div class="pill-group" id="zbls-pair-filters" role="group" aria-label="ZBLS pair type filter">
+            <button class="pill-btn active" data-pair="all">All</button>
+            <button class="pill-btn" data-pair="cross">Cross</button>
+            <button class="pill-btn" data-pair="paired">Paired</button>
+            <button class="pill-btn" data-pair="split">Split</button>
+            <button class="pill-btn" data-pair="flipped">Flipped</button>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Difficulty</span>
+          <div class="star-filter" id="zbls-difficulty-filter" role="group" aria-label="Difficulty filter">
+            <button class="star-btn" data-stars="0" title="All difficulties">All</button>
+            <button class="star-btn" data-stars="1" title="1 star">★</button>
+            <button class="star-btn" data-stars="2" title="2 stars">★★</button>
+            <button class="star-btn" data-stars="3" title="3 stars">★★★</button>
+            <button class="star-btn" data-stars="4" title="4 stars">★★★★</button>
+            <button class="star-btn" data-stars="5" title="5 stars">★★★★★</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cases-count" id="zbls-cases-count">
+        <span class="count-number">0</span> cases
+      </div>
+
+      <div class="card-grid" id="zbls-card-grid">
+        <!-- Cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ─────────── ZB TRAINER SECTION ─────────── -->
+    <section class="tab-content" id="practice-section" role="tabpanel" aria-labelledby="practice-tab">
+      <div class="trainer-container">
+
+        <!-- Trainer Header & Mode Filter -->
+        <div class="practice-header">
+          <div>
+            <h2 class="section-title">⏱ SpeedCubeDB ZB Trainer</h2>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-top: 4px;">Luyện phản xạ nhận diện &amp; thực hiện công thức ZBLL trực tiếp từ SpeedCubeDB</p>
+          </div>
+          <div class="practice-mode-selector" id="practice-mode-selector">
+            <button class="pill-btn active" data-mode="random-zbll">Random ZBLL</button>
+            <button class="pill-btn" data-mode="random-zbls">Random ZBLS</button>
+            <button class="pill-btn" data-mode="by-subset">Theo Subset</button>
+          </div>
+        </div>
+
+        <!-- Subset filter pill bar for Trainer -->
+        <div class="filter-bar" style="margin-bottom: 0;">
+          <div class="filter-group">
+            <span class="filter-label">Chọn Subset</span>
+            <div class="pill-group" id="trainer-subset-filters" role="group" aria-label="Trainer subset filter">
+              <button class="pill-btn active" data-subset="all">All (472+)</button>
+              <button class="pill-btn" data-subset="T">T</button>
+              <button class="pill-btn" data-subset="U">U</button>
+              <button class="pill-btn" data-subset="L">L</button>
+              <button class="pill-btn" data-subset="H">H</button>
+              <button class="pill-btn" data-subset="Pi">Pi</button>
+              <button class="pill-btn" data-subset="S">S</button>
+              <button class="pill-btn" data-subset="AS">AS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SpeedCubeDB Scramble Box -->
+        <div class="scramble-box" id="trainer-scramble-box">
+          <div class="scramble-header">
+            <span class="scramble-title">
+              <span style="font-size: 1.1rem;">🎲</span> SCRAMBLE (SPEEDCUBEDB SETUP)
+            </span>
+            <div class="scramble-actions">
+              <button class="btn btn-ghost" id="trainer-copy-scramble" style="padding: 4px 12px; font-size: 0.8rem;" title="Copy Scramble">
+                📋 Copy
+              </button>
+              <button class="btn btn-ghost" id="trainer-new-scramble" style="padding: 4px 12px; font-size: 0.8rem;" title="Tạo Scramble Khác">
+                🔄 Scramble Mới
+              </button>
+            </div>
+          </div>
+          <div class="scramble-text" id="trainer-scramble-display">
+            R' U2 R U R' U R2 U2 R' U' R U' R'
+          </div>
+        </div>
+
+        <!-- Interactive Spacebar Timer Arena -->
+        <div class="trainer-timer-wrapper" id="trainer-timer-box" tabindex="0">
+          <div class="trainer-time-display" id="trainer-timer-display">0.00</div>
+          <div class="timer-hint" id="trainer-timer-hint">
+            ⌨️ <strong>Giữ SPACE</strong> (hoặc bấm chuột/chạm giữ) để sẵn sàng • Thả ra để bắt đầu tính giờ
+          </div>
+          <div style="margin-top: 10px; font-size: 0.75rem; color: var(--text-muted); display: flex; justify-content: center; gap: 16px;">
+            <span>[Space] Start/Stop</span>
+            <span>[S] Hiện công thức</span>
+            <span>[N] Sang case tiếp</span>
+          </div>
+        </div>
+
+        <!-- Quick Controls -->
+        <div style="display: flex; justify-content: center; gap: 14px; margin-top: -6px;">
+          <button class="btn btn-primary btn-lg" id="practice-show-algo" style="padding: 10px 24px;">
+            <span class="btn-icon">👁</span> Hiện Công Thức &amp; Nhận Diện [S]
+          </button>
+          <button class="btn btn-accent btn-lg" id="practice-next-case" style="padding: 10px 24px;">
+            <span class="btn-icon">→</span> Case Tiếp Theo [N]
+          </button>
+        </div>
+
+        <!-- Case Solution & SpeedCubeDB Recognition Reveal Card -->
+        <div class="trainer-solution-card hidden" id="trainer-solution-card">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+            <div class="cube-display practice-cube" id="practice-cube-display" style="width: 220px; height: 220px;">
+              <!-- Cube rendered by JS -->
+            </div>
+            <div id="trainer-case-badge" style="margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: var(--accent-primary); background: rgba(56,189,248,0.15); padding: 4px 12px; border-radius: 99px;">
+              ZBLL T
+            </div>
+          </div>
+
+          <div class="trainer-case-info">
+            <h3 id="trainer-case-name">T - Both Match 1</h3>
+            <div style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 8px;" id="trainer-case-cues">
+              💡 <strong>Nhận diện:</strong> 2 headlights cùng màu ở 2 mặt bên L &amp; R
+            </div>
+
+            <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted);">
+              Công thức SpeedCubeDB tối ưu nhất:
+            </div>
+            <div class="trainer-algo-primary" id="trainer-primary-algo">
+              R U2 R' U' R U' R2 U2 R U R' U R
+            </div>
+
+            <div id="trainer-alt-algos-box" style="font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 14px;">
+              <!-- Alternatives -->
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button class="btn btn-primary" id="trainer-debate-case-btn" style="background: linear-gradient(135deg, #1d4ed8, #2563eb); border-color: var(--accent-primary);">
+                ⚔️ Mời 20 AI Tranh Luận Case Này
+              </button>
+              <button class="btn btn-ghost" id="trainer-detail-btn">
+                🔍 Xem Chi Tiết Fingertricks
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session Stats Grid -->
+        <div class="stats-summary" style="margin-top: 10px;">
+          <div class="stat-card">
+            <div class="stat-icon">⏱</div>
+            <div class="stat-value" id="trainer-stat-count">0</div>
+            <div class="stat-label">Số Lần Solve</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-value" id="trainer-stat-best">—</div>
+            <div class="stat-label">Thời Gian Tốt Nhất</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-value" id="trainer-stat-ao5">—</div>
+            <div class="stat-label">Trung Bình 5 (Ao5)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" id="trainer-stat-streak">0</div>
+            <div class="stat-label">Chuỗi Đúng (Streak)</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────── 20 AI DEBATE ARENA SECTION ─────────── -->
+    <section class="tab-content" id="arena-section" role="tabpanel" aria-labelledby="arena-tab">
+      <div class="arena-dashboard">
+
+        <!-- Arena Header -->
+        <div style="background: rgba(11,23,50,0.9); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: 0 8px 32px rgba(2,6,23,0.6);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+            <div>
+              <h2 style="font-size: 1.4rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.6rem;">⚔️</span> HỘI ĐỒNG 20 AI TRANH LUẬN ZBLL &amp; SPEEDCUBE
+              </h2>
+              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">
+                20 AI frontier models từ key free của bạn • Tranh luận trực tiếp về thuật toán, nhận diện &amp; fingertricks
+              </p>
+            </div>
+
+            <!-- Mode selector -->
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <select id="arena-chat-mode" class="styled-select" style="font-size: 0.8rem; font-weight: 600; padding: 6px 14px; background: #060d1f; color: var(--accent-primary); border-color: var(--accent-primary);">
+                <option value="multi" selected>⚔️ Hội Đồng AI Tranh Luận (Từng Con)</option>
+                <option value="single">💬 Chat 1-1 Với Chuyên Gia AI</option>
+              </select>
+
+              <select id="arena-single-model" class="styled-select hidden" style="font-size: 0.8rem; padding: 6px 12px; background: #060d1f; color: #fff;">
+                <!-- Populated by JS with 20 AI models -->
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20 AI Roster Cards -->
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-primary); letter-spacing: 0.05em; text-transform: uppercase;">
+              👥 DANH SÁCH 20 AI TRONG HỘI ĐỒNG (FREE TIER)
+            </span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Bấm để chọn AI chủ chốt tranh luận</span>
+          </div>
+          <div class="ai-roster-grid" id="arena-roster-grid">
+            <!-- 20 AI Cards rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Quick Question Prompts -->
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span style="font-size: 0.75rem; color: var(--text-muted); align-self: center; margin-right: 4px;">Gợi ý câu hỏi:</span>
+          <button class="pill-btn arena-preset-btn" data-prompt="Phân tích công thức ZBLL T-Both Match 1: R U2 R' U' R U' R2 U2 R U R' U R. Ưu và nhược điểm về fingertrick và TPS là gì?">🔍 Soi Fingertrick T-01</button>
+          <button class="pill-btn arena-preset-btn" data-prompt="Làm thế nào để nhận diện (recognition) case ZBLL chỉ bằng 2 mặt (2-sided recognition) trong dưới 0.3 giây?">⚡ Mẹo nhận diện 2 mặt &lt;0.3s</button>
+          <button class="pill-btn arena-preset-btn" data-prompt="So sánh các công thức ZBLL Pi Permutation trên SpeedCubeDB: công thức nào ít regrip nhất?">🏆 So sánh công thức Pi SpeedCubeDB</button>
+          <button class="pill-btn arena-preset-btn" data-prompt="Nên học ZBLL theo thứ tự subset nào trước để tối ưu hóa việc thi đấu WCA?">📚 Lộ trình học ZBLL chuẩn</button>
+        </div>
+
+        <!-- Debate Live Stream Feed -->
+        <div class="debate-feed" id="arena-debate-feed">
+          <!-- Initial welcome -->
+          <div class="debate-bubble">
+            <div class="ai-avatar" style="background: linear-gradient(135deg, #1d4ed8, #0284c7);">AI</div>
+            <div class="debate-content-box">
+              <div class="debate-header-row">
+                <span class="debate-sender">Hội Đồng 20 AI Speedcubing</span>
+                <span class="debate-role">Sẵn Sàng Tranh Luận</span>
+              </div>
+              <div class="debate-body">
+                Chào Sếp! Toàn bộ 20 AI chuyên gia Rubik &amp; SpeedCubeDB đã sẵn sàng. Sếp có thể bấm <strong>"Mời 20 AI Tranh Luận Case Này"</strong> trong tab ZB Trainer hoặc gõ câu hỏi / dán ảnh cube vào ô bên dưới để hội đồng bắt đầu tranh luận!
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress status indicator -->
+        <div id="arena-progress" class="hidden" style="padding: 10px 16px; background: rgba(14,30,68,0.8); border: 1px solid var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--accent-primary);">
+          <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-primary); animation: pulse 1s infinite;"></span>
+          <span id="arena-progress-text">Hội đồng AI đang suy nghĩ...</span>
+        </div>
+
+        <!-- Input & Send Footer -->
+        <div style="background: rgba(11,23,50,0.9); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: var(--space-md); display: flex; gap: 12px; align-items: center;">
+          <textarea id="arena-input-text" rows="2" placeholder="Nhập câu hỏi hoặc dán công thức ZBLL... (Enter để gửi)" style="flex: 1; background: rgba(6,13,31,0.8); border: 1px solid rgba(56,189,248,0.25); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; color: #fff; resize: none; outline: none;"></textarea>
+          <button id="arena-send-btn" class="btn btn-primary" style="padding: 12px 24px; font-weight: 700;">
+            Gửi ➔
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─────────── STATS SECTION ─────────── -->
+    <section class="tab-content" id="stats-section" role="tabpanel" aria-labelledby="stats-tab">
+      <div class="stats-container">
+
+        <h2 class="section-title">Your Progress</h2>
+
+        <!-- Summary cards -->
+        <div class="stats-summary">
+          <div class="stat-card">
+            <div class="stat-icon">🧩</div>
+            <div class="stat-value" id="stat-total-learned">0</div>
+            <div class="stat-label">Cases Learned</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-value" id="stat-study-streak">0</div>
+            <div class="stat-label">Day Streak</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-value" id="stat-best-time">—</div>
+            <div class="stat-label">Best Time</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-value" id="stat-accuracy">0%</div>
+            <div class="stat-label">Accuracy</div>
+          </div>
+        </div>
+
+        <!-- Subset progress bars -->
+        <div class="stats-progress-section">
+          <h3 class="subsection-title">ZBLL Subsets</h3>
+          <div class="progress-list" id="zbll-progress-list">
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-name">T</span>
+                <span class="progress-percent" data-subset="T">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" data-subset="T" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-name">U</span>
+                <span class="progress-percent" data-subset="U">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" data-subset="U" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-name">L</span>
+                <span class="progress-percent" data-subset="L">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" data-subset="L" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-name">H</span>
+                <span class="progress-percent" data-subset="H">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" data-subset="H" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-name">Pi</span>
+                <span class="progress-percent" data-subset="Pi">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" data-subset="Pi" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-name">S</span>
+                <span class="progress-percent" data-subset="S">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" data-subset="S" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-name">AS</span>
+                <span class="progress-percent" data-subset="AS">0%</span>
+              </div>
+              <div class="progress-bar-track">
+                <div class="progress-bar-fill" data-subset="AS" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart area -->
+        <div class="stats-chart-section">
+          <h3 class="subsection-title">Weekly Progress</h3>
+          <div class="chart-container" id="progress-chart">
+            <!-- Chart rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════ CASE DETAIL PANEL ═══════════════════ -->
+  <div class="detail-overlay" id="detail-overlay"></div>
+  <aside class="detail-panel" id="case-detail-panel" aria-label="Case details" role="dialog" aria-modal="true">
+    <div class="detail-panel-inner">
+
+      <div class="detail-header">
+        <div class="detail-title-group">
+          <h2 class="detail-case-name" id="detail-case-name">Case Name</h2>
+          <span class="detail-subset-badge" id="detail-subset-badge">T</span>
+        </div>
+        <button class="detail-close-btn" id="detail-close-btn" aria-label="Close panel">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="detail-cube-wrapper">
+        <div class="cube-display detail-cube" id="detail-cube-display">
+          <!-- Cube rendered by JS -->
+        </div>
+      </div>
+
+      <div class="detail-stars" id="detail-stars" aria-label="Difficulty">
+        ★★★☆☆
+      </div>
+
+      <!-- Algorithms -->
+      <div class="detail-section">
+        <h3 class="detail-section-title">
+          <span class="detail-section-icon">📋</span> Algorithms
+        </h3>
+        <div class="detail-algorithms" id="detail-algorithms">
+          <div class="algo-item algo-primary">
+            <div class="algo-label">Primary</div>
+            <div class="algo-row">
+              <code class="algo-display" id="detail-primary-algo"></code>
+              <button class="copy-btn" data-copy-target="detail-primary-algo" aria-label="Copy algorithm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+          <div style="margin: 10px 0;">
+            <button class="btn btn-primary" id="detail-debate-btn" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #1d4ed8, #2563eb); border-color: var(--accent-primary); font-size: 0.85rem;">
+              ⚔️ Mời 20 AI Tranh Luận Thuật Toán Này
+            </button>
+          </div>
+          <div class="algo-alternatives" id="detail-alt-algorithms">
+            <!-- Alternative algorithms rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Recognition -->
+      <div class="detail-section detail-recognition" id="detail-recognition">
+        <h3 class="detail-section-title">
+          <span class="detail-section-icon">🔍</span> Recognition
+        </h3>
+        <div class="recognition-content">
+          <p class="recognition-desc" id="detail-recognition-desc"></p>
+          <div class="recognition-cues" id="detail-recognition-cues">
+            <h4>Visual Cues</h4>
+            <ul id="detail-visual-cues"></ul>
+          </div>
+          <div class="recognition-tips" id="detail-recognition-tips">
+            <h4>Pattern Tips</h4>
+            <ul id="detail-pattern-tips"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finger Tricks -->
+      <div class="detail-section detail-fingertricks" id="detail-fingertricks">
+        <h3 class="detail-section-title">
+          <span class="detail-section-icon">🤚</span> Finger Tricks
+        </h3>
+        <div class="fingertricks-content">
+          <p class="grip-desc" id="detail-grip-desc"></p>
+          <div class="move-breakdown" id="detail-move-breakdown">
+            <!-- Move-by-move breakdown rendered by JS -->
+          </div>
+          <div class="fingertrick-tips" id="detail-fingertrick-tips">
+            <h4>Tips</h4>
+            <ul id="detail-ft-tips-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="detail-nav">
+        <button class="btn btn-ghost" id="detail-prev-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Previous
+        </button>
+        <button class="btn btn-ghost" id="detail-next-btn">
+          Next
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="logo-cube" aria-hidden="true">🧊</span>
+        <span>ZBLL Master</span>
+      </div>
+      <div class="footer-links">
+        <a href="#" class="footer-link">About</a>
+        <a href="#" class="footer-link">GitHub</a>
+        <a href="#" class="footer-link">Speedsolving Forum</a>
+      </div>
+      <div class="footer-version">v1.0.0 · Made with 💙 for cubers</div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+  <script src="js/zbll-data.js"></script>
+  <script src="js/zbls-data.js"></script>
+  <script src="js/cube-renderer.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
