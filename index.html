@@ -33,9 +33,6 @@
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="practice-section" data-tab="practice">
           <span class="tab-icon">⏱</span> ZB Trainer
         </button>
-        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="arena-section" data-tab="arena">
-          <span class="tab-icon">⚔️</span> 20 AI Debate
-        </button>
         <button class="tab-btn" role="tab" aria-selected="false" aria-controls="stats-section" data-tab="stats">
           <span class="tab-icon">📊</span> Stats
         </button>
@@ -244,9 +241,6 @@
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <button class="btn btn-primary" id="trainer-debate-case-btn" style="background: linear-gradient(135deg, #1d4ed8, #2563eb); border-color: var(--accent-primary);">
-                ⚔️ Mời 20 AI Tranh Luận Case Này
-              </button>
               <button class="btn btn-ghost" id="trainer-detail-btn">
                 🔍 Xem Chi Tiết Fingertricks
               </button>
@@ -276,92 +270,6 @@
             <div class="stat-value" id="trainer-stat-streak">0</div>
             <div class="stat-label">Chuỗi Đúng (Streak)</div>
           </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ─────────── 20 AI DEBATE ARENA SECTION ─────────── -->
-    <section class="tab-content" id="arena-section" role="tabpanel" aria-labelledby="arena-tab">
-      <div class="arena-dashboard">
-
-        <!-- Arena Header -->
-        <div style="background: rgba(11,23,50,0.9); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: var(--space-lg); box-shadow: 0 8px 32px rgba(2,6,23,0.6);">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-            <div>
-              <h2 style="font-size: 1.4rem; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 1.6rem;">⚔️</span> HỘI ĐỒNG 20 AI TRANH LUẬN ZBLL &amp; SPEEDCUBE
-              </h2>
-              <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">
-                20 AI frontier models từ key free của bạn • Tranh luận trực tiếp về thuật toán, nhận diện &amp; fingertricks
-              </p>
-            </div>
-
-            <!-- Mode selector -->
-            <div style="display: flex; gap: 10px; align-items: center;">
-              <select id="arena-chat-mode" class="styled-select" style="font-size: 0.8rem; font-weight: 600; padding: 6px 14px; background: #060d1f; color: var(--accent-primary); border-color: var(--accent-primary);">
-                <option value="multi" selected>⚔️ Hội Đồng AI Tranh Luận (Từng Con)</option>
-                <option value="single">💬 Chat 1-1 Với Chuyên Gia AI</option>
-              </select>
-
-              <select id="arena-single-model" class="styled-select hidden" style="font-size: 0.8rem; padding: 6px 12px; background: #060d1f; color: #fff;">
-                <!-- Populated by JS with 20 AI models -->
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- 20 AI Roster Cards -->
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-primary); letter-spacing: 0.05em; text-transform: uppercase;">
-              👥 DANH SÁCH 20 AI TRONG HỘI ĐỒNG (FREE TIER)
-            </span>
-            <span style="font-size: 0.75rem; color: var(--text-muted);">Bấm để chọn AI chủ chốt tranh luận</span>
-          </div>
-          <div class="ai-roster-grid" id="arena-roster-grid">
-            <!-- 20 AI Cards rendered by JS -->
-          </div>
-        </div>
-
-        <!-- Quick Question Prompts -->
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <span style="font-size: 0.75rem; color: var(--text-muted); align-self: center; margin-right: 4px;">Gợi ý câu hỏi:</span>
-          <button class="pill-btn arena-preset-btn" data-prompt="Phân tích công thức ZBLL T-Both Match 1: R U2 R' U' R U' R2 U2 R U R' U R. Ưu và nhược điểm về fingertrick và TPS là gì?">🔍 Soi Fingertrick T-01</button>
-          <button class="pill-btn arena-preset-btn" data-prompt="Làm thế nào để nhận diện (recognition) case ZBLL chỉ bằng 2 mặt (2-sided recognition) trong dưới 0.3 giây?">⚡ Mẹo nhận diện 2 mặt &lt;0.3s</button>
-          <button class="pill-btn arena-preset-btn" data-prompt="So sánh các công thức ZBLL Pi Permutation trên SpeedCubeDB: công thức nào ít regrip nhất?">🏆 So sánh công thức Pi SpeedCubeDB</button>
-          <button class="pill-btn arena-preset-btn" data-prompt="Nên học ZBLL theo thứ tự subset nào trước để tối ưu hóa việc thi đấu WCA?">📚 Lộ trình học ZBLL chuẩn</button>
-        </div>
-
-        <!-- Debate Live Stream Feed -->
-        <div class="debate-feed" id="arena-debate-feed">
-          <!-- Initial welcome -->
-          <div class="debate-bubble">
-            <div class="ai-avatar" style="background: linear-gradient(135deg, #1d4ed8, #0284c7);">AI</div>
-            <div class="debate-content-box">
-              <div class="debate-header-row">
-                <span class="debate-sender">Hội Đồng 20 AI Speedcubing</span>
-                <span class="debate-role">Sẵn Sàng Tranh Luận</span>
-              </div>
-              <div class="debate-body">
-                Chào Sếp! Toàn bộ 20 AI chuyên gia Rubik &amp; SpeedCubeDB đã sẵn sàng. Sếp có thể bấm <strong>"Mời 20 AI Tranh Luận Case Này"</strong> trong tab ZB Trainer hoặc gõ câu hỏi / dán ảnh cube vào ô bên dưới để hội đồng bắt đầu tranh luận!
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Progress status indicator -->
-        <div id="arena-progress" class="hidden" style="padding: 10px 16px; background: rgba(14,30,68,0.8); border: 1px solid var(--accent-primary); border-radius: var(--radius-md); display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--accent-primary);">
-          <span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-primary); animation: pulse 1s infinite;"></span>
-          <span id="arena-progress-text">Hội đồng AI đang suy nghĩ...</span>
-        </div>
-
-        <!-- Input & Send Footer -->
-        <div style="background: rgba(11,23,50,0.9); border: 1px solid var(--border-accent); border-radius: var(--radius-lg); padding: var(--space-md); display: flex; gap: 12px; align-items: center;">
-          <textarea id="arena-input-text" rows="2" placeholder="Nhập câu hỏi hoặc dán công thức ZBLL... (Enter để gửi)" style="flex: 1; background: rgba(6,13,31,0.8); border: 1px solid rgba(56,189,248,0.25); border-radius: var(--radius-md); padding: 10px 14px; font-size: 0.85rem; color: #fff; resize: none; outline: none;"></textarea>
-          <button id="arena-send-btn" class="btn btn-primary" style="padding: 12px 24px; font-weight: 700;">
-            Gửi ➔
-          </button>
         </div>
 
       </div>
@@ -519,11 +427,6 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
               </button>
             </div>
-          </div>
-          <div style="margin: 10px 0;">
-            <button class="btn btn-primary" id="detail-debate-btn" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #1d4ed8, #2563eb); border-color: var(--accent-primary); font-size: 0.85rem;">
-              ⚔️ Mời 20 AI Tranh Luận Thuật Toán Này
-            </button>
           </div>
           <div class="algo-alternatives" id="detail-alt-algorithms">
             <!-- Alternative algorithms rendered by JS -->
